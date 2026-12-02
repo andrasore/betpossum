@@ -35,7 +35,10 @@
   "files": {
     "includes": [
       "**",
-      "!**/generated"
+      "!**/generated",
+      // Folder guides are prose, not code — Biome's Markdown formatter would
+      // rewrite emphasis markers (`*x*` → `_x_`) on every unrelated edit.
+      "!**/*.md"
     ]
   }
 }
