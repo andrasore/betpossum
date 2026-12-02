@@ -8,7 +8,7 @@
     },
     "build": {
       "dependsOn": ["init"],
-      "inputs": ["src/**"],
+      "inputs": ["src/**", "tsconfig*.json", "nest-cli.json"],
       "outputs": ["dist/**", ".next/**"]
     },
     "schema:gen": {
@@ -21,7 +21,7 @@
         "**/*.ts",
         "**/*.tsx",
         "**/*.py",
-        "tsconfig.json",
+        "tsconfig*.json",
         "pyproject.toml"
       ],
       "outputs": []
@@ -32,7 +32,7 @@
         "**/*.ts",
         "**/*.tsx",
         "**/*.py",
-        "tsconfig.json",
+        "tsconfig*.json",
         "pyproject.toml",
         "biome.jsonc"
       ],
@@ -45,7 +45,7 @@
         "test/**",
         "jest.config.js",
         "vitest.config.ts",
-        "tsconfig.json"
+        "tsconfig*.json"
       ],
       "outputs": []
     },

@@ -15,6 +15,12 @@ Typecheck, build, and test from the **repo root** (`pnpm typecheck` /
 `pnpm build` / `pnpm test`), never from this workspace — generated bindings and
 Turbo caching assume the root run. Lint is Biome (`pnpm lint` / `pnpm lint:fix`).
 
+`nest build` compiles `tsconfig.build.json`, not `tsconfig.json`: it extends the
+base config and excludes `**/*.spec.ts`, so the production image ships no tests
+and does not need `@nestjs/testing` to resolve. Keep `tsconfig.json` unfiltered
+and add shipping exclusions to `tsconfig.build.json` — `pnpm typecheck` uses the
+former and must still check the specs.
+
 ## What this service owns
 
 The primary application service. It owns the Postgres schema (users, bets,
