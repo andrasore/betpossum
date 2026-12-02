@@ -9,7 +9,7 @@
   "rememberMe": true,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
-  "sslRequired": "__SSL_REQUIRED__",
+  "sslRequired": "none",
   "accessTokenLifespan": 1800,
   "roles": {
     "realm": [
@@ -40,20 +40,20 @@
       "implicitFlowEnabled": false,
       "serviceAccountsEnabled": false,
       "redirectUris": [
-        "__PUBLIC_ORIGIN__/auth/callback",
-        "__PUBLIC_ORIGIN__/auth/silent"
+        "http://localhost:8080/auth/callback",
+        "http://localhost:8080/auth/silent"
       ],
-      "webOrigins": ["__PUBLIC_ORIGIN__"],
+      "webOrigins": ["http://localhost:8080"],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "__PUBLIC_ORIGIN__/*"
+        "post.logout.redirect.uris": "http://localhost:8080/*"
       }
     },
     {
       "clientId": "betting-core",
       "enabled": true,
       "publicClient": false,
-      "secret": "__CORE_CLIENT_SECRET__",
+      "secret": "betting-core-secret",
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": true,
@@ -83,7 +83,7 @@
     },
     {
       "username": "bob",
-      "email": "admin@example.com",
+      "email": "bob@example.com",
       "firstName": "Bob",
       "lastName": "Example",
       "enabled": true,
