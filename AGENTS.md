@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 ## Package manager: pnpm only
 
@@ -66,18 +66,18 @@ serialization round-trip, an algorithm).
 
 ## Folder guides
 
-Most important folders carry their own `CLAUDE.md` with folder-local
+Most important folders carry their own `AGENTS.md` with folder-local
 conventions. Read the relevant one before working in it; `ARCHITECTURE.md` has
 the system overview.
 
 | Folder                                                        | What it covers                                                                   |
 |---------------------------------------------------------------|----------------------------------------------------------------------------------|
-| [`frontend/`](frontend/CLAUDE.md)                             | Next.js static-export SPA, OIDC+PKCE auth, runtime config                        |
-| [`services/core/`](services/core/CLAUDE.md)                   | NestJS API: bets, wallet/ledger, settlement semantics, durable channels          |
-| [`services/odds/`](services/odds/CLAUDE.md)                   | FastAPI ingestion: pluggable provider/storage/publisher, co-located deps         |
-| [`services/stats/`](services/stats/CLAUDE.md)                 | FastAPI read model over settled bets: durable `bets.settled` consumer, own store |
-| [`services/notifications/`](services/notifications/CLAUDE.md) | Stateless socket.io relay; JSON-on-the-wire                                      |
-| [`schemas/`](schemas/CLAUDE.md)                               | Shared JSON Schema message contracts; regenerate-from-root workflow              |
-| [`nginx/`](nginx/CLAUDE.md)                                   | Single-origin edge proxy (fronts the SPA, APIs, and Keycloak under `/kc`)        |
-| [`e2e/`](e2e/CLAUDE.md)                                       | Playwright full-stack tests; boot/teardown                                       |
-| [`keycloak/`](keycloak/CLAUDE.md)                             | Realm definitions, roles, clients                                                |
+| [`frontend/`](frontend/AGENTS.md)                             | Next.js static-export SPA, OIDC+PKCE auth, runtime config                        |
+| [`services/core/`](services/core/AGENTS.md)                   | NestJS API: bets, wallet/ledger, settlement semantics, durable channels          |
+| [`services/odds/`](services/odds/AGENTS.md)                   | FastAPI ingestion: pluggable provider/storage/publisher, co-located deps         |
+| [`services/stats/`](services/stats/AGENTS.md)                 | FastAPI read model over settled bets: durable `bets.settled` consumer, own store |
+| [`services/notifications/`](services/notifications/AGENTS.md) | Stateless socket.io relay; JSON-on-the-wire                                      |
+| [`schemas/`](schemas/AGENTS.md)                               | Shared JSON Schema message contracts; regenerate-from-root workflow              |
+| [`nginx/`](nginx/AGENTS.md)                                   | Single-origin edge proxy (fronts the SPA, APIs, and Keycloak under `/kc`)        |
+| [`e2e/`](e2e/AGENTS.md)                                       | Playwright full-stack tests; boot/teardown                                       |
+| [`keycloak/`](keycloak/AGENTS.md)                             | Realm definitions, roles, clients                                                |

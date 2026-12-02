@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://betting.local/schemas/events.schema.json",
-  "$comment": "Single source of truth for all inter-service message contracts. JSON on the wire, camelCase keys. Field descriptions are the spec. See CLAUDE.md.",
+  "$comment": "Single source of truth for all inter-service message contracts. JSON on the wire, camelCase keys. Field descriptions are the spec. See AGENTS.md.",
   "$defs": {
     "OddsUpdatedEvent": {
       "title": "OddsUpdatedEvent",

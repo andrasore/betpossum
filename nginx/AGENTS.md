@@ -1,4 +1,4 @@
-# CLAUDE.md — Edge proxy (nginx)
+# AGENTS.md — Edge proxy (nginx)
 
 `/nginx` is the single browser-facing origin. It serves the frontend's static
 export and path-routes to the backends. See `ARCHITECTURE.md` for the routing

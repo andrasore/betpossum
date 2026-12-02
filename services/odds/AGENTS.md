@@ -1,6 +1,6 @@
-# CLAUDE.md — Odds Service (FastAPI)
+# AGENTS.md — Odds Service (FastAPI)
 
-Guidance for working in `services/odds`. See the root `CLAUDE.md` and
+Guidance for working in `services/odds`. See the root `AGENTS.md` and
 `ARCHITECTURE.md` for context.
 
 ## Commands

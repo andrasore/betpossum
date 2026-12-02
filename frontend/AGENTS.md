@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for AI coding agents working on the frontend in this repository.
 
 ## Commands
 
@@ -12,7 +12,7 @@ pnpm build          # Static export to ./out/ (consumed by the nginx image)
 ```
 
 For typechecks and builds, always run `pnpm build` / `pnpm typecheck`
-from the **repo root**, not from this workspace. See the root `CLAUDE.md`.
+from the **repo root**, not from this workspace. See the root `AGENTS.md`.
 
 There is no test or lint script configured.
 

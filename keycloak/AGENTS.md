@@ -1,4 +1,4 @@
-# CLAUDE.md — Identity (Keycloak)
+# AGENTS.md — Identity (Keycloak)
 
 `/keycloak` builds the Keycloak image and ships the realm definitions imported
 at container start. Keycloak owns **all** authentication.

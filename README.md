@@ -95,7 +95,7 @@ betpossum/
 └── docker-compose*.yml  # Local dev stack + named ci/e2e overlays
 ```
 
-Most folders carry a local `CLAUDE.md` documenting their conventions.
+Most folders carry a local `AGENTS.md` documenting their conventions.
 
 ## Getting started
 

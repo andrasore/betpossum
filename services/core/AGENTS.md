@@ -1,6 +1,6 @@
-# CLAUDE.md — Core API (NestJS)
+# AGENTS.md — Core API (NestJS)
 
-Guidance for working in `services/core`. See the root `CLAUDE.md` for repo-wide
+Guidance for working in `services/core`. See the root `AGENTS.md` for repo-wide
 rules and `ARCHITECTURE.md` for the system overview.
 
 ## Commands

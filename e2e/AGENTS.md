@@ -1,4 +1,4 @@
-# CLAUDE.md — End-to-end tests (Playwright)
+# AGENTS.md — End-to-end tests (Playwright)
 
 `/e2e` boots the full stack in Docker and drives it through the browser against
 the real nginx origin. Workspace `@betting/e2e`.

@@ -1,4 +1,4 @@
-# CLAUDE.md — Shared JSON Schemas
+# AGENTS.md — Shared JSON Schemas
 
 `/schemas` holds the single source of truth for cross-service contracts. The
 schema documents live in `schemas/json/`:

@@ -1,6 +1,6 @@
-# CLAUDE.md — Stats Service (FastAPI)
+# AGENTS.md — Stats Service (FastAPI)
 
-Guidance for working in `services/stats`. See the root `CLAUDE.md` for repo-wide
+Guidance for working in `services/stats`. See the root `AGENTS.md` for repo-wide
 rules and `ARCHITECTURE.md` for the system overview.
 
 ## Commands

@@ -1,6 +1,6 @@
-# CLAUDE.md — Notifications Service (FastAPI + python-socketio)
+# AGENTS.md — Notifications Service (FastAPI + python-socketio)
 
-Guidance for working in `services/notifications`. See the root `CLAUDE.md` and
+Guidance for working in `services/notifications`. See the root `AGENTS.md` and
 `ARCHITECTURE.md` for context.
 
 ## Commands
