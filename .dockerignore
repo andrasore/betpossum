@@ -1,13 +1,25 @@
-node_modules/
-.venv/
-dist/
-tsconfig.tsbuildinfo
-*.egg-info/
-.turbo/
-.next/
-next-env.d.ts
+# Docker's ignore patterns are anchored to the context root: a bare `node_modules/`
+# only excludes /node_modules, so per-workspace trees (services/*/node_modules,
+# services/*/.venv, */dist, frontend/.next) were being copied into the build.
+# Copying a host pnpm symlink farm over the image's own install makes the build
+# depend on the host's lockfile state — dangling `.pnpm` links show up as
+# `TS2307: Cannot find module ...`. Keep every pattern `**/`-anchored.
+**/node_modules/
+**/.venv/
+**/dist/
+**/out/
+**/tsconfig.tsbuildinfo
+**/*.egg-info/
+**/.turbo/
+**/.next/
+**/next-env.d.ts
+**/__pycache__/
+**/test-results/
+**/playwright-report/
+**/.pytest_cache/
+**/.ruff_cache/
 .env
+.env.dev
 requirements.txt
 .projectile
-__pycache__
 .tb_bin/
