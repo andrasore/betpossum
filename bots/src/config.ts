@@ -52,10 +52,10 @@ export function loadConfig(): Config {
   );
   return {
     baseUrl,
-    kcInternalUrl: str("KEYCLOAK_INTERNAL_URL", "http://keycloak:8080/kc").replace(
-      /\/$/,
-      "",
-    ),
+    kcInternalUrl: str(
+      "KEYCLOAK_INTERNAL_URL",
+      "http://keycloak:8080/kc",
+    ).replace(/\/$/, ""),
     realm: str("BOT_REALM", "betting"),
     clientId: str("BOT_CLIENT_ID", "betting-bots"),
     kcAdmin: str("KC_ADMIN", "admin"),
