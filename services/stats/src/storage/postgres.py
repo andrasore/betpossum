@@ -9,13 +9,14 @@ is the only input.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
 from types import TracebackType
 from typing import ClassVar
 
-from sqlalchemy import BigInteger, Text, text
+from sqlalchemy import BigInteger, Numeric, Text, cast, func, text
+from sqlalchemy import select as sa_select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped
 from sqlmodel import Column, Field, SQLModel, col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
@@ -34,6 +35,50 @@ class Settlement(SQLModel, table=True):
     stake_cents: int = Field(sa_column=Column(BigInteger, nullable=False))
     # Signed: +profit on a win, -stake on a loss.
     profit_cents: int = Field(sa_column=Column(BigInteger, nullable=False))
+
+
+class _LeaderboardBase(DeclarativeBase):
+    """Own metadata: ``UserTotals`` is a read-only projection, never DDL."""
+
+
+_user_totals = (
+    sa_select(
+        col(Settlement.user_id),
+        # Aggregates: no mapped column describes these, so their result types
+        # come from SQLAlchemy's ``func`` typing (``max[str | None]``,
+        # ``sum[int]``, ``count``) and land in the subquery's columns. The sums
+        # are cast back to bigint because Postgres widens ``sum(bigint)`` to
+        # ``numeric``, which asyncpg returns as ``Decimal`` — the entries below
+        # must stay integer cents.
+        func.max(Settlement.user_name).label("user_name"),
+        func.sum(Settlement.stake_cents).cast(BigInteger).label("stake_cents"),
+        func.sum(Settlement.profit_cents).cast(BigInteger).label("profit_cents"),
+        func.count().label("settled_count"),
+    )
+    .group_by(col(Settlement.user_id))
+    .subquery("user_totals")
+)
+
+
+class UserTotals(_LeaderboardBase):
+    """One row per user, aggregated in SQL.
+
+    Mapped to the ``_user_totals`` subquery rather than a table, so
+    ``select(UserTotals)`` is an ordinary entity select: SQLModel's
+    ``session.exec()`` accepts it and pyright resolves every attribute to its
+    column type. Columns are annotation-only (re-declaring them under
+    ``__table__`` is an error); the subquery has no primary key, hence the
+    explicit ``primary_key`` arg.
+    """
+
+    __table__ = _user_totals
+    __mapper_args__ = {"primary_key": [_user_totals.c.user_id]}
+
+    user_id: Mapped[str]
+    user_name: Mapped[str | None]
+    stake_cents: Mapped[int]
+    profit_cents: Mapped[int]
+    settled_count: Mapped[int]
 
 
 def _async_dsn(dsn: str) -> str:
@@ -146,42 +191,33 @@ class PostgresStorage(StatsStorage):
     async def leaderboard(
         self, *, min_settled: int, limit: int
     ) -> list[LeaderboardEntry]:
-        # Demo scale: read the settlements and aggregate per user in process.
-        # Keeps the query fully typed (a plain `select(Settlement)`); a GROUP BY
-        # over a mix of mapped columns and aggregate funcs defeats the typed
-        # query builder.
+        # Aggregate, filter and rank in SQL. Ordering is the ROI ratio, so the
+        # LIMIT is applied to the right rows; ``nullif`` keeps a zero stake from
+        # dividing by zero (falls back to 0, matching the Python rounding
+        # below), and ``user_id`` breaks ratio ties deterministically.
+        roi_ratio = func.coalesce(
+            cast(col(UserTotals.profit_cents), Numeric)
+            / func.nullif(col(UserTotals.stake_cents), 0),
+            0,
+        )
+        stmt = (
+            select(UserTotals)
+            .where(col(UserTotals.settled_count) >= min_settled)
+            .order_by(roi_ratio.desc(), col(UserTotals.user_id))
+            .limit(limit)
+        )
         async with self._sessions()() as session:
-            rows = (await session.exec(select(Settlement))).all()
+            rows = (await session.exec(stmt)).all()
 
-        agg: dict[str, _UserAgg] = {}
-        for r in rows:
-            a = agg.setdefault(r.user_id, _UserAgg(name=r.user_name))
-            a.stake_cents += r.stake_cents
-            a.profit_cents += r.profit_cents
-            a.count += 1
-            if a.name is None:
-                a.name = r.user_name
-
-        entries = [
+        return [
             LeaderboardEntry(
-                userId=user_id,
-                userName=a.name,
-                roiPct=round(a.profit_cents / a.stake_cents * 100, 2)
-                if a.stake_cents > 0
+                userId=r.user_id,
+                userName=r.user_name,
+                roiPct=round(r.profit_cents / r.stake_cents * 100, 2)
+                if r.stake_cents > 0
                 else 0.0,
-                netProfitCents=a.profit_cents,
-                settledCount=a.count,
+                netProfitCents=r.profit_cents,
+                settledCount=r.settled_count,
             )
-            for user_id, a in agg.items()
-            if a.count >= min_settled
+            for r in rows
         ]
-        entries.sort(key=lambda e: e.roiPct, reverse=True)
-        return entries[:limit]
-
-
-@dataclass
-class _UserAgg:
-    name: str | None
-    stake_cents: int = 0
-    profit_cents: int = 0
-    count: int = 0

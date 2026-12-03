@@ -96,3 +96,25 @@ async def test_leaderboard_filters_min_settled_and_ranks_by_roi(
     ids = [e.userId for e in board]
     assert ids == ["winner", "mid"]
     assert board[0].roiPct == 50.0
+    # Postgres widens `sum(bigint)` to `numeric`, which asyncpg hands back as
+    # `Decimal`; the entries must stay integer cents and a float ratio.
+    assert type(board[0].netProfitCents) is int
+    assert type(board[0].settledCount) is int
+    assert type(board[0].roiPct) is float
+
+
+async def test_leaderboard_limit_keeps_the_top_roi_users(store: StatsStorage) -> None:
+    # Ranking happens in SQL now, so the LIMIT has to be applied to ROI order —
+    # not to settlement or insertion order. Inserted worst-first on purpose.
+    for user_id, profit in (("worst", 100), ("mid", 1_000), ("best", 5_000)):
+        await _record(
+            store,
+            bet_id=f"{user_id}-1",
+            user_id=user_id,
+            user_name=user_id.title(),
+            stake_cents=10_000,
+            profit_cents=profit,
+        )
+
+    board = await store.leaderboard(min_settled=1, limit=2)
+    assert [e.userId for e in board] == ["best", "mid"]
