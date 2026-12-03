@@ -1,6 +1,8 @@
 // Keycloak helpers: master-account provisioning via the Admin REST API, plus
-// realm password-grant login/refresh for the bots and the funding admin. All
-// traffic goes through the single nginx origin under /kc.
+// realm password-grant login/refresh for the bots and the funding admin.
+// Login/refresh go through the single nginx origin under /kc. Admin REST calls
+// must bypass nginx (it intentionally 404s /kc/admin/*) and use the internal
+// backchannel instead, mirroring the app services' KEYCLOAK_INTERNAL_URL.
 
 import type { Config } from "./config.js";
 import type { GeneratedName } from "./names.js";
@@ -23,7 +25,7 @@ function tokenUrl(cfg: Config, realm: string): string {
 }
 
 function adminBase(cfg: Config): string {
-  return `${cfg.baseUrl}/kc/admin/realms/${cfg.realm}`;
+  return `${cfg.kcInternalUrl}/admin/realms/${cfg.realm}`;
 }
 
 function toSession(token: TokenResponse): Session {

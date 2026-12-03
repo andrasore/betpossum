@@ -219,6 +219,9 @@ services:
     image: ${IMAGE_REPO:-ghcr.io/andrasore/betpossum}/bots:${IMAGE_TAG:-latest}
     environment:
       BOT_BASE_URL: http://nginx
+      # Admin REST provisioning bypasses nginx (which 404s /kc/admin/*), so it
+      # uses the internal backchannel like the other services.
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080/kc
       KC_ADMIN: admin
       KC_ADMIN_PASSWORD: admin
       ADMIN_USER: bob

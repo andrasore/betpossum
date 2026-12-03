@@ -20,6 +20,10 @@ function num(name: string, fallback: number): number {
 
 export interface Config {
   baseUrl: string;
+  // Backchannel Keycloak origin used purely for Admin REST calls. The edge
+  // proxy (nginx) deliberately 404s /kc/admin/*, so provisioning must bypass
+  // it — same convention as the app services' KEYCLOAK_INTERNAL_URL.
+  kcInternalUrl: string;
   realm: string;
   clientId: string;
   // Master (master-realm) admin used only to provision the client + bot users.
@@ -48,6 +52,10 @@ export function loadConfig(): Config {
   );
   return {
     baseUrl,
+    kcInternalUrl: str("KEYCLOAK_INTERNAL_URL", "http://keycloak:8080/kc").replace(
+      /\/$/,
+      "",
+    ),
     realm: str("BOT_REALM", "betting"),
     clientId: str("BOT_CLIENT_ID", "betting-bots"),
     kcAdmin: str("KC_ADMIN", "admin"),
